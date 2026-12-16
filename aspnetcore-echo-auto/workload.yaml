@@ -1,0 +1,34 @@
+# What the platform deploys, written by hand for this component.
+#
+# A build reads this file from the application path (the folder that holds the
+# Dockerfile), and makes the Workload from it. The form's step 3 is blank for a
+# Build from Source because of this file: the endpoint is declared here, not there.
+#
+# The contract is the adapter API's Workload schema. The fields used here:
+#   container.image  filled in by the build, from the image it publishes
+#   endpoints        one HTTP endpoint on the app's port, visible from outside
+#
+# visibility [external] is what gives the component its public address:
+#   https://<component>.<the cluster's domain>
+# Without it the Service exists inside the cluster and no route is made.
+
+apiVersion: openchoreo.dev/v1alpha1
+kind: Workload
+metadata:
+  name: aspnetcore-echo-auto-workload
+  namespace: default
+  labels:
+    openchoreo.dev/component: aspnetcore-echo-auto
+    openchoreo.dev/project: demo
+spec:
+  owner:
+    componentName: aspnetcore-echo-auto
+    projectName: demo
+  container:
+    image: REPLACE_ME
+  endpoints:
+    webapp-endpoint:
+      port: 8080
+      type: HTTP
+      visibility:
+        - external

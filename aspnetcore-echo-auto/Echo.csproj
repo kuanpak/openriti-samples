@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- the platform's build is unattended: no dev certificate, no first-run noise -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- No OpenTelemetry package here. The trace is made by the runtime's startup
+       hook, which the Dockerfile installs and two environment variables turn on.
+       That is the whole point of this sample: the app does not know it is traced. -->
+
+</Project>

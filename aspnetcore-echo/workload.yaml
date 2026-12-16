@@ -1,0 +1,30 @@
+# OpenChoreo Workload Descriptor
+# Read by the build's last step from the application path, beside the Dockerfile,
+# and turned into the Workload that deploys the component.
+# Without this file the build generates a default workload, with no external
+# endpoint and so no public address.
+apiVersion: openchoreo.dev/v1alpha1
+
+metadata:
+  # The name the Workload is created with
+  name: aspnetcore-echo-workload
+
+endpoints:
+  - # Unique name; becomes the key of the endpoint in the Workload
+    name: webapp-endpoint
+    # `external` is what publishes the endpoint at
+    # https://<component>.<your-domain>. Without it the endpoint is reachable
+    # only inside the cluster.
+    visibility:
+      - external
+    # The port the container listens on (the .NET runtime image's default)
+    port: 8080
+    type: HTTP
+
+configurations:
+  # The app needs no variable: the OpenTelemetry exporter in Program.cs already
+  # points at the platform's collector. This is where one would go if it did,
+  # for example to send traces somewhere else:
+  # env:
+  #   - key: OTEL_EXPORTER_OTLP_ENDPOINT
+  #     value: http://some-other-collector:4318

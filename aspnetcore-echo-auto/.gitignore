@@ -1,0 +1,17 @@
+# Build output of the .NET SDK. Both are made by `dotnet build`, `dotnet publish`
+# and the IDEs; neither is source, and the image does not need either (the
+# Dockerfile publishes into its own stage, and .dockerignore keeps these out).
+bin/
+obj/
+
+# The IDE's per-user state
+.vs/
+*.user
+*.suo
+
+# A publish folder made by `dotnet publish` on this PC
+publish/
+
+# Test and coverage output
+TestResults/
+coverage.opencover.xml
