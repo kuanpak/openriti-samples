@@ -79,6 +79,16 @@ All three cost a build each, and all three are in the image, not in your app:
 - **The release is pinned by checksum.** The download is checked against the
   SHA-256 that the release publishes in `checksums.txt`, so a changed archive
   fails the build instead of entering the image.
+- **The hook's current release needs .NET 11.** v1.20.0 added
+  `System.Diagnostics.DiagnosticSource` 11.0.0.0, and with the startup hook
+  alone nothing loads that assembly beside a .NET 10 app, so the hook fails to
+  initialise. It says so only in a log file inside the container
+  (`/tmp/otel-dotnet-auto-*-StartupHook-*.log`, because the non-root user
+  cannot create `/var/log/opentelemetry/dotnet`), and the app runs
+  **untraced**, with no error anywhere else. That is why this sample targets
+  `net11.0` and uses the `sdk:11.0` and `aspnet:11.0` images. For a .NET 10
+  app, use the hook's previous release, or the CLR profiler path, which
+  upstream's README documents.
 
 ## Create and deploy it, through the portal
 
