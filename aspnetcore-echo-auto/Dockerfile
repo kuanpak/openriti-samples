@@ -5,7 +5,7 @@
 # podman-runner image.
 
 # ---- 1. build and publish -------------------------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Restore first, on its own: the layer is reused while only code changes.
@@ -27,7 +27,7 @@ RUN dotnet publish Echo.csproj -c Release -o /app/out --nologo \
 # failed with apt's exit code 100). What the image does have is Perl, with
 # IO::Uncompress::Unzip, so that is what unpacks the release. The loop below is
 # the one the module's documentation gives for walking a zip file.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS otel
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS otel
 ARG OTEL_VERSION=v1.20.0
 ARG OTEL_SHA256=95870d686a49da43bee01ec5981d5e608957b1a49bf479e40b257705fcbd301d
 RUN set -eu; \
@@ -56,7 +56,7 @@ RUN set -eu; \
     test -f /otel/net/OpenTelemetry.AutoInstrumentation.StartupHook.dll
 
 # ---- 3. run ---------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 
 # The image listens on 8080 by its own default (ASPNETCORE_HTTP_PORTS=8080), which
 # is the port the component's endpoint names, so no port setting is needed here.

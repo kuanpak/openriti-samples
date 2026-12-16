@@ -30,7 +30,7 @@ flowchart LR
 | File | What it does |
 | --- | --- |
 | `Dockerfile` | the three stages below: build, the hook, run. **The four `ENV` lines at the end are the whole setup.** |
-| `Echo.csproj` | a plain `net10.0` web project. No OpenTelemetry package. |
+| `Echo.csproj` | a plain `net11.0` web project. No OpenTelemetry package. |
 | `Program.cs` | the echo endpoints. No tracing code. It only reads the trace id the hook made, to return it. |
 | `workload.yaml` | the endpoint the platform routes to: one HTTP endpoint on port 8080, visible from outside |
 
@@ -66,9 +66,9 @@ changes. The list is in the project's
 [README](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation#instrumentations),
 and its configuration is in [`config.md`](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/main/docs/config.md).
 
-## Two things the Dockerfile had to work around
+## Three things the Dockerfile had to work around
 
-Both cost a build each, and both are in the image, not in your app:
+All three cost a build each, and all three are in the image, not in your app:
 
 - **The SDK image has no `unzip`.** It is deliberately minimal: it has `curl`
   and `sha256sum`, and no `unzip`, `python` or `bsdtar`, and `tar` cannot read
