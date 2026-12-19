@@ -17,6 +17,7 @@ FROM ruby:3.3-slim
 WORKDIR /app
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY Gemfile app.rb config.ru ./
+COPY --from=build /build/Gemfile.lock ./
 # The Stack's contract: the app listens on 8080. No tracing variable is set here.
 EXPOSE 8080
 USER nobody
