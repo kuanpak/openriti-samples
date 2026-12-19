@@ -11,3 +11,20 @@ without its screenshot `output.png`: a React app served by nginx, with the platf
 exports OpenTelemetry spans to the platform's own collector, with a multi-stage `Dockerfile`.
 The .NET OTLP exporter is given `/v1/traces` explicitly in `Program.cs`; see the folder's README.
 
+
+`q42-stacks/` is new (2026-12-20): six more apps with no tracing code, one per Stack the platform
+traces beside Python and .NET, each built and deployed by the platform and given its agent at deploy
+time from one Component parameter. They share one rule: nothing in any of them mentions OpenTelemetry.
+
+| folder | Stack | `tracing` on the Component |
+| --- | --- | --- |
+| `nodejs-express/` | Node.js 22, Express | `nodejs` |
+| `java-spring/` | Java 21, Spring Boot 3.4 | `java` |
+| `ruby-sinatra/` | Ruby 3.3, Sinatra 4 | `ruby` |
+| `php-apache/` | PHP 8.4 with Apache | `php`, with `phpVersion: "8.4"` |
+| `apache-httpd/` | Apache HTTPD 2.4 | `apache-httpd` |
+| `nginx/` | Nginx 1.23.1 | `nginx` |
+
+Two are narrower than they look. The Nginx image is 1.23.1 because the tracing agent supports only
+1.22.0, 1.23.0 and 1.23.1 at this operator version; that image dates from 2022 and is not one to run
+for real. PHP needs its version on the Component, because the agent is built per PHP release.

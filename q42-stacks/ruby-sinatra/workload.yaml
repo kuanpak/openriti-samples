@@ -1,0 +1,13 @@
+# The one file the platform reads from the repository (the App Config): what is
+# true of the app in every Environment. It carries no tracing setting: the Stack
+# is named on the Component, as its `tracing: ruby` parameter, and the platform
+# adds the agent at deploy time.
+apiVersion: openchoreo.dev/v1alpha1
+kind: workload-descriptor
+metadata:
+  name: ruby-sinatra-echo
+endpoints:
+  - name: webapp-endpoint
+    port: 8080
+    type: HTTP
+    visibility: [external]

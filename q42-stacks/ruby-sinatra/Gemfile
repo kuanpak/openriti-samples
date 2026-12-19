@@ -1,0 +1,7 @@
+# A Sinatra app with no tracing gem: nothing here mentions OpenTelemetry, so any
+# trace it produces was added by the platform at deploy time.
+source 'https://rubygems.org'
+
+gem 'sinatra', '~> 4.0'
+gem 'puma', '~> 6.4'
+gem 'rackup', '~> 2.1'
