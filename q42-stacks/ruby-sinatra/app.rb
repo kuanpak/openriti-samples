@@ -1,6 +1,9 @@
 # A Sinatra app with no tracing code, for proving that the platform adds tracing.
 # Nothing in this file mentions OpenTelemetry: the agent is added to the pod at
 # deploy time, and this file is unchanged.
+#
+# It is required by config.ru through Bundler (Bundler.require), which is what
+# lets the agent install its Sinatra hook before the app's routes are defined.
 require 'sinatra/base'
 require 'json'
 
