@@ -16,7 +16,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 $app = AppFactory::create();
 
-$app->get(['/', '/echo'], function (Request $request, Response $response) {
+$echo = function (Request $request, Response $response) {
     $body = [
         'message' => 'hello from Slim on PHP',
         'method' => $request->getMethod(),
@@ -25,6 +25,10 @@ $app->get(['/', '/echo'], function (Request $request, Response $response) {
     ];
     $response->getBody()->write(json_encode($body));
     return $response->withHeader('Content-Type', 'application/json');
-});
+};
+
+// Slim takes one pattern per route.
+$app->get('/', $echo);
+$app->get('/echo', $echo);
 
 $app->run();
