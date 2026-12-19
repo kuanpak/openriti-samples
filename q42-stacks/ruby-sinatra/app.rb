@@ -5,6 +5,11 @@ require 'sinatra/base'
 require 'json'
 
 class Echo < Sinatra::Base
+  # Sinatra 4 answers "Host not permitted" to any host it was not told about. The
+  # app is served under whatever name the platform gives it, so it takes them all;
+  # a real app names its own hosts here.
+  set :host_authorization, permitted_hosts: []
+
   get(['/', '/echo']) do
     content_type :json
     JSON.generate(
