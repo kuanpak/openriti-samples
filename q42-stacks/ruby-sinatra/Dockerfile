@@ -16,7 +16,7 @@ RUN apt-get update -qq && apt-get install -y -qq build-essential >/dev/null \
 FROM ruby:3.3-slim
 WORKDIR /app
 COPY --from=build /usr/local/bundle /usr/local/bundle
-COPY app.rb config.ru ./
+COPY Gemfile app.rb config.ru ./
 # The Stack's contract: the app listens on 8080. No tracing variable is set here.
 EXPOSE 8080
 USER nobody
