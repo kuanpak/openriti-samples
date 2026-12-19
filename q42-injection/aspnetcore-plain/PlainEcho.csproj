@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- No OpenTelemetry package here, and no reference to any tracing library:
+       this is a plain ASP.NET Core app. If it produces a trace, the platform
+       added it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>PlainEcho</RootNamespace>
+  </PropertyGroup>
+
+</Project>
